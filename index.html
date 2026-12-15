@@ -9,9 +9,9 @@
   <meta property="og:description" content="Computer vision research on video anomaly detection, and AI / software engineering.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://soumino.dev/">
-  <meta property="og:image" content="https://soumino.dev/assets/fig-research-roadmap.png">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="841">
+  <meta property="og:image" content="https://soumino.dev/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://soumino.dev/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -154,7 +154,7 @@
 
     .prose { max-width: 46em; }
     .prose p, .rs-step p { color: var(--text); }
-    .rs-step p + p { margin-top: 14px; }
+    .rs-step p + p, .rs-step p + ul, .rs-step ul + p { margin-top: 14px; }
     .meta { color: var(--muted) !important; font-size: .86rem; font-weight: 650; }
     .inline-link { color: var(--accent); }
 
@@ -432,75 +432,38 @@
         <div class="prose">
           <div class="rs-title">
             <p class="meta">卒業研究・谷口研究室・2026–（進行中）</p>
-            <h3 lang="en">Temporal Scale in Video Anomaly Detection</h3>
-            <p class="sub">製品作動動画の異常検知における時間スケールの役割</p>
+            <h3 lang="en">Operating-State Anomaly Detection for Industrial Products</h3>
+            <p class="sub">工業製品の作動状態の異常検知</p>
           </div>
 
-          <p class="rs-lead"><a class="inline-link" href="https://guyao2023.github.io/Phys-AD/" target="_blank" rel="noopener">Phys-AD（CVPR 2025）</a>は、外観は正常でも作動が不自然な製品を、正常動画だけの学習で検出する 22 カテゴリの動画データセットである。本研究は、未来フレームの予測誤差を異常スコアとする手法を基盤に、予測するフレーム間隔（stride）、つまり時間スケールが検出性能をどう左右するかを調べている。</p>
+          <p class="rs-lead">製品が動いている様子を撮った動画から、作動の異常（途中で止まる、動きが乱れるなど）を見つける研究である。学習には正常な動画だけを使う。主な対象は 22 カテゴリの製品の作動動画を集めた <a class="inline-link" href="https://guyao2023.github.io/Phys-AD/" target="_blank" rel="noopener">Phys-AD（CVPR 2025）</a>で、未来のフレームを予測してその誤差を異常の度合いとする手法と、1 枚の画像だけを見る手法を比べている。</p>
 
           <div class="research-question">
             <div class="label">Research Question</div>
-            <p>異常の種類によって、有効な時間スケールは変わるのか？</p>
+            <p>動画の異常検知で得られる高い精度は、製品の「動き」を見た結果なのか？</p>
           </div>
-
-          <p class="rs-flow">既存手法の再現から課題を見つけ、時間スケールの影響を検証。その知見をもとに、TDBAD を考案・評価した。</p>
         </div>
 
         <section class="rs-step" aria-labelledby="rs-step-1">
-          <h4 id="rs-step-1"><span class="rs-num">01</span>先行手法の再現から問いを立てる</h4>
-          <p>研究室の先行手法 Multi-Mah（複数 stride の <a class="inline-link" href="https://openaccess.thecvf.com/content_CVPR_2020/html/Park_Learning_Memory-Guided_Normality_for_Anomaly_Detection_CVPR_2020_paper.html" target="_blank" rel="noopener">MNAD</a> スコアを統合する手法）を再現し、22 カテゴリ平均 AUROC 87.74% を得た。これは先行手法の再現値であり、自身の手法の成果ではない。再現を通じて、この性能が stride の違い・複数モデルのアンサンブル・スコア統合のどれによるものか切り分けられていないことに気づき、時間スケールそのものを検証対象にした。</p>
+          <h4 id="rs-step-1"><span class="rs-num">01</span>先行手法の再現から始める</h4>
+          <p>研究室の先行手法 Multi-Mah（予測するフレームの間隔を変えた複数の <a class="inline-link" href="https://openaccess.thecvf.com/content_CVPR_2020/html/Park_Learning_Memory-Guided_Normality_for_Anomaly_Detection_CVPR_2020_paper.html" target="_blank" rel="noopener">MNAD</a> のスコアを統合する手法）を再現し、22 カテゴリ平均 AUROC 87.74% を得た。これは先行手法の再現値であり、自身の手法の成果ではない。この性能がフレームの間隔の違い・複数モデルのアンサンブル・スコアの統合のどれによるものかが切り分けられていなかったため、まずフレームの間隔を検証の対象にした。</p>
         </section>
 
         <section class="rs-step" aria-labelledby="rs-step-2">
-          <h4 id="rs-step-2"><span class="rs-num">02</span>仮説と検証計画</h4>
-          <ul class="hyp">
-            <li><b>H1</b>異常の種類によって、有効な時間スケールは異なる。</li>
-            <li><b>H2</b>異なる時間スケールの異常スコアは相補的である。</li>
-          </ul>
-          <figure class="rs-figure">
-            <div class="rs-frame fit-820 zoom-gallery"><a class="zoom-link" href="assets/fig-research-roadmap.png" data-pswp-width="1600" data-pswp-height="841"><img src="assets/fig-research-roadmap.png" width="1600" height="841" alt="研究の検証ルート。Step 1 で H1（異常の種類によって有効な時間スケールは異なるか）を検証し、支持されれば Step 2 で H2（異なる時間スケールの情報は相補的か）を検証。相補性がなければ適切な時間スケールの選択、あれば複数タイムスケールの統合へ進む。" loading="lazy" decoding="async"></a></div>
-            <figcaption><span class="tap-hint">タップで拡大できます。</span>図1　検証ルート。結果に応じた次の打ち手を、検証の前に決めておいた。</figcaption>
-          </figure>
+          <h4 id="rs-step-2"><span class="rs-num">02</span>予測するフレームの間隔（stride）を比べる</h4>
+          <p>予測の誤差だけを異常の度合いとする単純な Encoder–Decoder を作り、stride だけを変えて比べた。stride による精度の変わり方は製品によって大きく異なり、この傾向は学習の seed を 3 回変えても保たれた。一方、最も精度の高い stride の値は seed によって変わり、「この製品にはこの stride」と 1 つの値で決めることはできなかった。</p>
         </section>
 
         <section class="rs-step" aria-labelledby="rs-step-3">
-          <h4 id="rs-step-3"><span class="rs-num">03</span>H1：stride 感度の比較</h4>
-          <p>Memory モジュールの影響を除くため、予測誤差だけを異常スコアとする単純な Encoder–Decoder を構成し、stride 1〜10 を同じ条件で比較した。</p>
-          <figure class="rs-figure">
-            <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-temporal-stride.png" data-pswp-width="1600" data-pswp-height="470"><img src="assets/fig-temporal-stride.png" width="1600" height="470" alt="stride 1〜10 ごとの動画単位 AUROC の表。gear と lock は stride による変動が 65pt 以上、liquid と car は中程度、clock と rolling_bearing は小さい。22 カテゴリ平均は stride 7 の 88.1% が最高。" loading="lazy" decoding="async"></a></div>
-            <figcaption><span class="tap-hint">タップで拡大できます。</span>図2　stride 別の動画単位 AUROC（%）。学習 seed 1 回分（seed 2020）の結果。代表 6 カテゴリと 22 カテゴリ平均。Δ は最大値と最小値の差。</figcaption>
-          </figure>
-          <p><strong>この図（学習 seed 1 回分）では平均で stride 7 の 88.1% が最高だったが、最適な stride はカテゴリごとに大きく異なり、lock や gear では AUROC が大きく変動した（この図では 65pt 以上）。</strong>H1 と整合する結果である。たとえば lock の「詰まり」は、stride 1 では停止した状態まで予測できて誤差が出にくい一方、stride 5 では正常な動作との差が誤差に現れた。ただし、stride 1〜6 を学習 seed を変えて 3 回比べると、平均で最も高い stride の値や gear の変動幅は seed によって変わった。学習 seed によるばらつきとの切り分けは終わっておらず、H1 の検証は継続中である。</p>
+          <h4 id="rs-step-3"><span class="rs-num">03</span>精度が「動き」によるものかを確かめる</h4>
+          <p>精度が高くても、手法が製品の動きを見ているとは限らない。そこで、実験ごとに判定の基準を先に決め、次の対照を並べて確かめている。</p>
+          <ul>
+            <li>1 枚の画像だけを見る手法（PatchCore）で、同じ精度が出るか</li>
+            <li>正常な動画の動きだけを変えたとき（途中で止める、速さを変える）に、手法が異常とみなすか</li>
+          </ul>
+          <p>また、以前このページで紹介していた自作の手法（TDBAD）の改善は、評価データの前処理の誤りに大きく左右されていたことが分かったため、この手法の結果は取り下げた。</p>
         </section>
 
-        <section class="rs-step" aria-labelledby="rs-step-4">
-          <h4 id="rs-step-4"><span class="rs-num">04</span>H2 に向けた試作：TDBAD</h4>
-          <p><b lang="en">Temporal Discrepancy-Based Anomaly Detection.</b> stride 間でスコアが大きく食い違うフレームでは、一部の時間スケールだけが異常を捉えている可能性がある。そこで、stride 1〜6 のスコアを正常データを基準に同じ尺度へ揃え、食い違いの大きさに応じてフレームごとに参照するスコアを切り替える手法を考案・実装した。</p>
-          <figure class="rs-figure">
-            <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-tdbad-slide-public.png" data-pswp-width="1600" data-pswp-height="736"><img src="assets/fig-tdbad-slide-public.png" width="1600" height="736" alt="TDBAD の処理フロー。① 入力動画から stride 1、2、…、6 ごとに Encoder–Decoder で未来フレームを予測し、PSNR を得る。② stride ごとにスコアの尺度を揃えて正規化スコアにする。③ スケール間の食い違いの大きさを計算する。④ 正常データから決めた基準をもとに食い違いが大きいかを判定し、大きければ複数スケールを反映したスコア、そうでなければ通常のスコアを選ぶ。⑤ フレームスコアを動画単位に集約して最終スコアとする。" loading="lazy" decoding="async"></a></div>
-            <figcaption><span class="tap-hint">タップで拡大できます。</span>図3　TDBAD の処理フロー。</figcaption>
-          </figure>
-
-          <p class="result-label">スコア算出方法の比較（同一の予測モデル、22 カテゴリ平均 AUROC、学習 seed 1 回分（seed 2020）。図2 とは学習設定が異なる）</p>
-          <div class="result-row">
-            <div class="result-cell"><span>Mean（stride 1〜6）</span><strong>86.77%</strong></div>
-            <div class="result-cell"><span>Max（stride 1〜6）</span><strong>90.73%</strong></div>
-            <div class="result-cell"><span>Fixed stride 5</span><strong>90.73%</strong></div>
-            <div class="result-cell own"><span>TDBAD</span><strong>91.58%</strong></div>
-          </div>
-          <p>固定 stride 5 に対して +0.85pt。改善は lock（+6.7pt）や button（+7.0pt）など一部のカテゴリに集中しており、学習 seed を変えた 3 回の評価でも同じ向きだった。一方、Max との差は seed によってばらつき、3 回中 1 回は Max の方がわずかに高かった。</p>
-
-          <div class="caveat">
-            <span class="label">解釈上の注意</span>
-            <ul>
-              <li>stride 5 など設定の一部はテスト結果を見て選んでおり、探索的な結果である。</li>
-              <li>平均による統合は、学習 seed を変えた 3 回とも固定 stride 5 を下回った。最大値による統合は、この表では固定 stride 5 と同程度だったが、他の 2 回では上回った。いずれにしても H2（相補性）はまだ検証できていない。</li>
-              <li>他手法と条件を揃えた比較は未実施で、既存手法に対する優位性は主張しない。</li>
-            </ul>
-          </div>
-
-          <p class="rs-next">今後は、seed の影響を切り分けた H1 の検証、手法の性能とは独立した H2 の検証、テスト情報を使わない設定の決め方、他手法との条件を揃えた比較に取り組む。</p>
-        </section>
       </div>
     </section>
 
