@@ -222,6 +222,7 @@
     }
 
     .rs-frame img { width: 100%; height: auto; }
+    @media (max-width: 640px) { .rs-frame { padding: 4px; } }
     .rs-frame.fit-820 .zoom-link { max-width: 820px; margin: 0 auto; }
 
     .rs-figure figcaption {
@@ -436,7 +437,7 @@
             <p class="sub">工業製品の作動状態の異常検知</p>
           </div>
 
-          <p class="rs-lead">製品が動いている様子を撮った動画から、作動の異常（途中で止まる、動きが乱れるなど）を見つける研究である。学習には正常な動画だけを使う。主な対象は 22 カテゴリの製品の作動動画を集めた <a class="inline-link" href="https://guyao2023.github.io/Phys-AD/" target="_blank" rel="noopener">Phys-AD（CVPR 2025）</a>で、未来のフレームを予測してその誤差を異常の度合いとする手法と、1 枚の画像だけを見る手法を比べている。</p>
+          <p class="rs-lead">製品が動いている様子を撮った動画から、作動の異常（途中で止まる、動きが乱れるなど）を見つける研究である。学習には正常な動画だけを使う。主な対象は 22 種類の製品の作動動画を集めた <a class="inline-link" href="https://guyao2023.github.io/Phys-AD/" target="_blank" rel="noopener">Phys-AD（CVPR 2025）</a>で、未来のフレームを予測してその誤差を異常の度合いとする手法と、1 枚の画像だけを見る手法（PatchCore）を比べている。</p>
 
           <div class="research-question">
             <div class="label">Research Question</div>
@@ -444,24 +445,41 @@
           </div>
         </div>
 
+          <figure class="rs-figure">
+            <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-task-overview.png" data-pswp-width="1640" data-pswp-height="720"><picture><source media="(max-width: 640px)" srcset="assets/fig-task-overview-sp.png"><img src="assets/fig-task-overview.png" width="1640" height="720" alt="模式図。過去の 4 枚のフレームから、正常な動画だけで学習した予測モデルが次のフレームを予測する。実際の次のフレームが予測と近ければ正常、途中で止まるなど予測と違えば外れが大きく異常とみなす。" loading="lazy" decoding="async"></picture></a></div>
+            <figcaption><span class="tap-hint">タップで拡大できます。</span>図1　予測の外れで異常を見つける仕組み（模式図）。</figcaption>
+          </figure>
+
         <section class="rs-step" aria-labelledby="rs-step-1">
           <h4 id="rs-step-1"><span class="rs-num">01</span>先行手法の再現から始める</h4>
-          <p>研究室の先行手法 Multi-Mah（予測するフレームの間隔を変えた複数の <a class="inline-link" href="https://openaccess.thecvf.com/content_CVPR_2020/html/Park_Learning_Memory-Guided_Normality_for_Anomaly_Detection_CVPR_2020_paper.html" target="_blank" rel="noopener">MNAD</a> のスコアを統合する手法）を再現し、22 カテゴリ平均 AUROC 87.74% を得た。これは先行手法の再現値であり、自身の手法の成果ではない。この性能がフレームの間隔の違い・複数モデルのアンサンブル・スコアの統合のどれによるものかが切り分けられていなかったため、まずフレームの間隔を検証の対象にした。</p>
+          <p>研究室の先行手法 Multi-Mah を再現し、22 製品の平均 AUROC 87.74% を得た。Multi-Mah は未来のフレームを予測する異常検知モデル <a class="inline-link" href="https://openaccess.thecvf.com/content_CVPR_2020/html/Park_Learning_Memory-Guided_Normality_for_Anomaly_Detection_CVPR_2020_paper.html" target="_blank" rel="noopener">MNAD</a> を、予測に使うフレームの間隔を変えて複数学習し、そのスコアを統合する手法である。87.74% は先行手法の再現値であり、自身の手法の成果ではない。この性能がフレームの間隔の違い・複数モデルのアンサンブル・スコアの統合のどれによるものかが切り分けられていなかったため、まずフレームの間隔を検証の対象にした。</p>
         </section>
 
         <section class="rs-step" aria-labelledby="rs-step-2">
-          <h4 id="rs-step-2"><span class="rs-num">02</span>予測するフレームの間隔（stride）を比べる</h4>
-          <p>予測の誤差だけを異常の度合いとする単純な Encoder–Decoder を作り、stride だけを変えて比べた。stride による精度の変わり方は製品によって大きく異なり、この傾向は学習の seed を 3 回変えても保たれた。一方、最も精度の高い stride の値は seed によって変わり、「この製品にはこの stride」と 1 つの値で決めることはできなかった。</p>
+          <h4 id="rs-step-2"><span class="rs-num">02</span>予測に使うフレームの間隔（stride）を比べる</h4>
+          <p>予測の誤差だけを異常の度合いとする単純な Encoder–Decoder を作り、stride だけを変えて比べた。</p>
+          <figure class="rs-figure">
+            <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-stride.png" data-pswp-width="1640" data-pswp-height="500"><picture><source media="(max-width: 640px)" srcset="assets/fig-stride-sp.png"><img src="assets/fig-stride.png" width="1640" height="500" alt="stride の説明図。stride 1 は直前の 4 フレームから次のフレームを予測し、見る時間の範囲は 4 フレーム。stride 5 は 5 フレームおきの 4 枚から予測し、見る時間の範囲は 20 フレーム。" loading="lazy" decoding="async"></picture></a></div>
+            <figcaption><span class="tap-hint">タップで拡大できます。</span>図2　stride による、予測に使うフレームの違い。</figcaption>
+          </figure>
+          <p>stride を変えたときの AUROC の幅は製品によって大きく異なり、幅の大きい製品と小さい製品の並び順は、学習の seed（乱数の初期値）を変えて 3 回学習してもほぼ同じだった（学習の回どうしの順位相関 0.96〜0.98、図3）。ただし gear のように、幅そのものが学習ごとに大きく変わる製品もある（学習 3 回で 36・52・68 ポイント）。また gear・button・ball・fan・rubber_band では、最も精度の高い stride の値も学習ごとに変わった。つまり、見る時間の範囲によって精度が大きく変わる製品があり、予測モデルは時間の情報に頼っている可能性がある。ただし、それが製品の動きを捉えた結果かどうかは、この比較だけでは分からない。</p>
+          <figure class="rs-figure">
+            <div class="rs-frame fit-820 zoom-gallery"><a class="zoom-link" href="assets/fig-stride-range.png" data-pswp-width="1640" data-pswp-height="1420"><picture><source media="(max-width: 640px)" srcset="assets/fig-stride-range-sp.png"><img src="assets/fig-stride-range.png" width="1640" height="1420" alt="製品ごとに、学習 1 回で stride 1 から 6 を比べたときの AUROC の幅（最大と最小の差）を、学習 3 回分の点で示したグラフ。右に平均 AUROC と、学習 3 回それぞれで最も高い stride を並べる。平均 AUROC が 97% 以上の製品は上限に近く幅が出にくいため灰色。gear は幅が 36・52・68 ポイントと大きく、最も高い stride は 5・4・5。zipper・car は幅 25〜34 ポイントで最も高い stride は 3 回とも 6。caster_wheel・liquid・screw・sticky_roller などは平均 AUROC がほぼ 100 で幅は 0。" loading="lazy" decoding="async"></picture></a></div>
+            <figcaption><span class="tap-hint">タップで拡大できます。</span>図3　02 の予測モデルで stride を変えたときの AUROC の幅（lock を除く 21 製品、学習 3 回分）。</figcaption>
+          </figure>
         </section>
 
         <section class="rs-step" aria-labelledby="rs-step-3">
           <h4 id="rs-step-3"><span class="rs-num">03</span>精度が「動き」によるものかを確かめる</h4>
-          <p>精度が高くても、手法が製品の動きを見ているとは限らない。そこで、実験ごとに判定の基準を先に決め、次の対照を並べて確かめている。</p>
-          <ul>
-            <li>1 枚の画像だけを見る手法（PatchCore）で、同じ精度が出るか</li>
-            <li>正常な動画の動きだけを変えたとき（途中で止める、速さを変える）に、手法が異常とみなすか</li>
-          </ul>
-          <p>また、以前このページで紹介していた自作の手法（TDBAD）の改善は、評価データの前処理の誤りに大きく左右されていたことが分かったため、この手法の結果は取り下げた。</p>
+          <p>精度が高くても、手法が製品の動きを見ているとは限らない。そこで、どういう結果なら何が言えるかを実験の前に決めてから、次の 2 つの対照を並べて確かめている。どちらも Phys-AD で試しており、結果は現在まとめている。</p>
+          <figure class="rs-figure">
+            <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-check-still.png" data-pswp-width="1640" data-pswp-height="580"><picture><source media="(max-width: 640px)" srcset="assets/fig-check-still-sp.png"><img src="assets/fig-check-still.png" width="1640" height="580" alt="対照 1 の模式図。動画を見る手法と、1 枚の画像だけを見る手法 PatchCore の精度を比べる。同じくらい高ければ、動きを見なくても解けるので、動きを見た証拠にならない。" loading="lazy" decoding="async"></picture></a></div>
+            <figcaption><span class="tap-hint">タップで拡大できます。</span>図4　対照 1：1 枚の画像だけで同じ精度が出るか（模式図）。</figcaption>
+          </figure>
+          <figure class="rs-figure">
+            <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-check-motion.png" data-pswp-width="1640" data-pswp-height="660"><picture><source media="(max-width: 640px)" srcset="assets/fig-check-motion-sp.png"><img src="assets/fig-check-motion.png" width="1640" height="660" alt="対照 2 の模式図。正常な動画を途中で止めたり、速さを上げたりして、1 コマずつの見た目は同じまま動きだけを変える。異常の度合いが上がれば、手法は動きの変化を捉えている。" loading="lazy" decoding="async"></picture></a></div>
+            <figcaption><span class="tap-hint">タップで拡大できます。</span>図5　対照 2：動きだけを変えた動画を異常とみなすか（模式図）。</figcaption>
+          </figure>
         </section>
 
       </div>
