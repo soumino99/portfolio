@@ -471,14 +471,14 @@
 
         <section class="rs-step" aria-labelledby="rs-step-3">
           <h4 id="rs-step-3"><span class="rs-num">03</span>精度が「動き」によるものかを確かめる</h4>
-          <p>精度が高くても、手法が製品の動きを見ているとは限らない。そこで、どういう結果なら何が言えるかを実験の前に決めてから、次の 2 つの対照を並べて確かめている。どちらも Phys-AD で試しており、結果は現在まとめている。</p>
+          <p>高い精度だけでは、手法が製品の動きを捉えているかは分からない。評価データに動き以外の手がかり（正常と異常の見た目の違いなど）が含まれていれば、その手がかりでも精度が出るからである。そこで、どういう結果なら何が言えるかを実験の前に決めてから、評価データと手法をそれぞれ確かめる 2 つの対照を並べている。どちらも Phys-AD で試しており、結果は現在まとめている。</p>
           <figure class="rs-figure">
-            <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-check-still.png" data-pswp-width="1640" data-pswp-height="580"><picture><source media="(max-width: 640px)" srcset="assets/fig-check-still-sp.png"><img src="assets/fig-check-still.png" width="1640" height="580" alt="対照 1 の模式図。動画を見る手法と、1 枚の画像だけを見る手法 PatchCore の精度を比べる。同じくらい高ければ、動きを見なくても解けるので、動きを見た証拠にならない。" loading="lazy" decoding="async"></picture></a></div>
-            <figcaption><span class="tap-hint">タップで拡大できます。</span>図4　対照 1：1 枚の画像だけで同じ精度が出るか（模式図）。</figcaption>
+            <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-check-still.png" data-pswp-width="1640" data-pswp-height="580"><picture><source media="(max-width: 640px)" srcset="assets/fig-check-still-sp.png"><img src="assets/fig-check-still.png" width="1640" height="580" alt="対照 1 の模式図。動きの情報を使えない、1 枚の画像だけを見る手法 PatchCore で AUROC を測る。高ければ評価データに動き以外の手がかりがあり、このデータの精度だけでは動きを捉える力を測れない。50% に近ければ見た目だけでは解けず、動きを捉える力を測るのに使える。" loading="lazy" decoding="async"></picture></a></div>
+            <figcaption><span class="tap-hint">タップで拡大できます。</span>図4　対照 1（評価データの点検）：1 枚の画像だけで高い精度が出るか（模式図）。</figcaption>
           </figure>
           <figure class="rs-figure">
             <div class="rs-frame zoom-gallery"><a class="zoom-link" href="assets/fig-check-motion.png" data-pswp-width="1640" data-pswp-height="660"><picture><source media="(max-width: 640px)" srcset="assets/fig-check-motion-sp.png"><img src="assets/fig-check-motion.png" width="1640" height="660" alt="対照 2 の模式図。正常な動画を途中で止めたり、速さを上げたりして、1 コマずつの見た目は同じまま動きだけを変える。異常の度合いが上がれば、手法は動きの変化を捉えている。" loading="lazy" decoding="async"></picture></a></div>
-            <figcaption><span class="tap-hint">タップで拡大できます。</span>図5　対照 2：動きだけを変えた動画を異常とみなすか（模式図）。</figcaption>
+            <figcaption><span class="tap-hint">タップで拡大できます。</span>図5　対照 2（手法の点検）：動きだけを変えた動画を、手法が異常とみなすか（模式図）。</figcaption>
           </figure>
         </section>
 
